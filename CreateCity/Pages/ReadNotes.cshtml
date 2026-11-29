@@ -1,0 +1,28 @@
+﻿@page
+@model CreateCity.Pages.ReadNotesModel
+
+<h1>Notas salvas</h1>
+
+@if (Model.Arquivos.Count == 0)
+{
+    <p>Nenhuma nota salva ainda.</p>
+}
+else
+{
+    <ul>
+        @foreach (var arquivo in Model.Arquivos)
+        {
+            <li>
+                <a asp-page="/ReadNotes" asp-route-arquivo="@arquivo">
+                    @arquivo
+                </a>
+            </li>
+        }
+    </ul>
+}
+
+@if (Model.NomeSelecionado != null)
+{
+    <h2>@Model.NomeSelecionado</h2>
+    <pre>@Model.Conteudo</pre>
+}

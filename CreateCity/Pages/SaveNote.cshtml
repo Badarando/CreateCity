@@ -1,0 +1,24 @@
+﻿@page
+@model CreateCity.Pages.SaveNoteModel
+
+<h1>Salvar nota</h1>
+
+<form method="post">
+    <div>
+        <label asp-for="Input.Content">Texto da nota</label>
+        <textarea asp-for="Input.Content" rows="5" class="form-control"></textarea>
+        <span asp-validation-for="Input.Content" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Salvar nota</button>
+</form>
+
+@if (Model.NomeArquivo is { } nome)
+{
+    <p>Arquivo salvo: @nome</p>
+    <a href="@Url.Content("~/files/" + nome)" download>Baixar nota</a>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

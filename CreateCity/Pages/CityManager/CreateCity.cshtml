@@ -1,0 +1,20 @@
+﻿@page
+@model CreateCity.Pages.CityManager.CreateCityModel
+@{
+}
+<form method="post" novalidate>
+    <label asp-for="Input.CityName">Nome da cidade</label>
+    <input asp-for="Input.CityName" />
+    <button type="submit">Enviar</button>
+
+    <span asp-validation-for="Input.CityName" class="text-danger"></span>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.Mensagem))
+{
+    <p>@Model.Mensagem</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
